@@ -27,14 +27,14 @@ p{margin:.7em 0}b{background:linear-gradient(transparent 62%,rgba(255,200,0,.4) 
 body.nn .n,body.nn p.no{display:none}
 @media(max-width:820px){.row{grid-template-columns:1fr;gap:10px}.sl{top:calc(var(--h,120px) + 6px);z-index:2}.sl img{max-height:26vh;object-fit:contain;margin:auto;transition:max-height .25s}body.sc .sl img{max-height:12vh}body.sc .tabs{display:none}}
 #sh{display:none;position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);right:8px;z-index:11;box-shadow:0 1px 4px rgba(0,0,0,.25)}body.hh header{display:none}body.hh #sh{display:block}.tb.on{background:var(--ac);color:#fff;border-color:var(--ac)}.row.o{grid-template-columns:1fr;max-width:820px;margin:auto}
-#kp{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:8px;z-index:11;background:color-mix(in srgb, var(--card) 50%, transparent);border:1px solid var(--bd);border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.25);padding:6px 10px;max-width:min(300px,62vw)}
+#kp{position:fixed;top:calc(env(safe-area-inset-top,0px) + 6px);left:8px;z-index:11;background:color-mix(in srgb, var(--card) 50%, transparent);border:1px solid var(--bd);border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.25);padding:5px 8px;max-width:min(300px,62vw)}
 #kp[hidden]{display:none}
 #kp .kph{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;font-weight:700;color:var(--ac)}
 #kp .kph button{font-size:11px;padding:0 6px;line-height:20px}
 #kpl{display:flex;flex-direction:column;gap:2px;margin-top:4px;max-height:38vh;overflow:auto}
 #kpl a{font-size:12px;line-height:1.45;color:var(--tx);text-decoration:none}
 #kpl a:hover{color:var(--ac)}
-#kpl a.kpin{display:block;background:color-mix(in srgb, var(--ac) 85%, transparent);color:#fff;border-radius:8px;padding:8px 10px;margin-bottom:5px;line-height:1.5}
+#kpl a.kpin{display:flex;align-items:center;gap:8px;.kpin-v{writing-mode:vertical-rl;font-weight:700;font-size:12px;letter-spacing:2px;flex:none;border-right:1px solid rgba(255,255,255,.45);padding-right:6px}.kpin-c{display:block;flex:1;min-width:0}background:color-mix(in srgb, var(--ac) 85%, transparent);color:#fff;border-radius:8px;padding:6px 8px;margin-bottom:5px;line-height:1.35}
 #kpl a.kpin:hover{color:#fff;opacity:.92}
 #kpl a.kpin .kpin-h{display:block;font-weight:700;font-size:13px}
 #kpl a.kpin .kpin-b{display:block;font-size:12px;margin-top:2px}
@@ -115,7 +115,7 @@ function outHtml(cm,o,ch){
  return h+'<p id="qn" hidden style="text-align:center;color:var(--mu)">見つかりませんでした</p>'}
 document.addEventListener('input',e=>{if(e.target.id!='q')return;const k=e.target.value.trim().toLowerCase();let n=0;document.querySelectorAll('#m .row.o').forEach(el=>{const hit=!k||el.textContent.toLowerCase().includes(k);el.hidden=!hit;if(el.tagName=='DETAILS')el.open=!!k&&hit;if(hit)n++});const q=$('#qn');if(q)q.hidden=!k||n>0});
 function kpUpd(cm,o){const k=$('#kp'),b=$('#kb');if(tab!='m'){k.hidden=true;b.hidden=true;return}
- $('#kpl').innerHTML=(()=>{const pin=cm.find(x=>x.id=='c04');if(pin)return `<a href="#" data-k="c04" class="kpin"><span class="kpin-h">📌 ピン止め｜まずは肯定して受ける</span><span class="kpin-b" style="display:flex;gap:12px"><span>①話聞かない</span><span>②集客×</span><span>③非決</span></span><span class="kpin-f">→ それ以外は全部「客」</span><span class="kpin-b" style="margin-top:5px"><b>客のネックは、この3つだけ</b><br>①費用　②タイミング　③内容</span><span class="kpin-b" style="margin-top:5px">YES②が一番大事</span><span class="kpin-b" style="margin-top:5px"><b>費用対効果が合わない時</b><br>Max売上？→渋い→単価UP／商品変更→渋い→引きトークor天秤（テスクロ）</span></a>`;return [...cm,...o].map(x=>`<a href="#" data-k="${x.id}">${x.title}</a>`).join('')||'<span style="font-size:12px;color:var(--mu)">まだありません</span>'})();
+ $('#kpl').innerHTML=(()=>{const pin=cm.find(x=>x.id=='c04');if(pin)return `<a href="#" data-k="c04" class="kpin"><span class="kpin-v">肯定するだけ</span><span class="kpin-c"><span class="kpin-b" style="display:flex;gap:12px"><span>①話聞かない</span><span>②集客×</span><span>③非決</span></span><span class="kpin-f">→ それ以外は全部「客」</span><span class="kpin-b" style="margin-top:2px"><b>客のネックは、この3つだけ</b><br>①費用　②タイミング　③内容</span><span class="kpin-b" style="margin-top:2px">YES②が一番大事</span><span class="kpin-b" style="margin-top:2px"><b>費用対効果が合わない時</b><br>Max売上？→渋い→単価UP／商品変更→渋い→引きトークor天秤（テスクロ）</span></span></a>`;return [...cm,...o].map(x=>`<a href="#" data-k="${x.id}">${x.title}</a>`).join('')||'<span style="font-size:12px;color:var(--mu)">まだありません</span>'})();
  k.hidden=!kpOpen;b.hidden=kpOpen}
 $('#kx').onclick=()=>{kpOpen=false;$('#kp').hidden=true;$('#kb').hidden=false};
 $('#kb').onclick=()=>{kpOpen=true;$('#kp').hidden=false;$('#kb').hidden=true};
