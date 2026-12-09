@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>営業トーク×スライド確認</title>
 <style>
-:root{--bg:#f4f4f2;--card:#fff;--tx:#222;--mu:#777;--ac:#d4242b;--bd:#ddd;--nb:#fff4d6;--nt:#8a5a00;--fs:16px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f4f4f2;--card:#fff;--tx:#222;--mu:#777;--ac:#d4242b;--bd:#ddd;--nb:#fff4d6;--nt:#8a5a00;--fs:13px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17181a;--card:#222427;--tx:#e8e8e6;--mu:#9a9a98;--ac:#ff6b6f;--bd:#383a3d;--nb:#3a3220;--nt:#f0c870}}
 :root[data-theme=dark]{--bg:#17181a;--card:#222427;--tx:#e8e8e6;--mu:#9a9a98;--ac:#ff6b6f;--bd:#383a3d;--nb:#3a3220;--nt:#f0c870}
 html{height:100%;scroll-padding-top:calc(var(--h,120px) + 8px)}body{margin:0;background:var(--bg);color:var(--tx);font:var(--fs)/1.9 -apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
@@ -82,7 +82,7 @@ let cur=pick();$('#ver').value=cur;render(cur);
 $('#ver').onchange=e=>{cur=e.target.value;history.replaceState(null,'','#'+cur);render(cur)};
 $('#cn').onchange=e=>document.body.classList.toggle('nn',!e.target.checked);
 $('#cs').onchange=e=>document.body.classList.toggle('ns',!e.target.checked);
-let fs=16;const sf=d=>{fs=Math.min(24,Math.max(12,fs+d));document.documentElement.style.setProperty('--fs',fs+'px')};$('#fm').onclick=()=>sf(-1);$('#fp').onclick=()=>sf(1);
+let fs=13;const sf=d=>{fs=Math.min(24,Math.max(12,fs+d));document.documentElement.style.setProperty('--fs',fs+'px')};$('#fm').onclick=()=>sf(-1);$('#fp').onclick=()=>sf(1);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-g]');if(a){e.preventDefault();const t=document.getElementById(a.dataset.g);if(t&&t.tagName=='DETAILS')t.open=true;if(t)t.scrollIntoView({behavior:'smooth'})}
  const b=e.target.closest('[data-t]');if(b){const sl=b.closest('.sl');sl.querySelectorAll('img').forEach((im,i)=>im.classList.toggle('on',i==b.dataset.t));sl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))}});
 addEventListener('scroll',()=>{const y=scrollY,b=document.body.classList;if(y>80)b.add('sc');else if(y<20)b.remove('sc')},{passive:true});$('#t1').onclick=()=>{tab='m';render(cur)};$('#t2').onclick=()=>{tab='o';render(cur)};$('#pr').onchange=e=>{prod=e.target.value;tab='m';render(cur)};const th=()=>{document.body.classList.toggle('hh');fit()};$('#hh').onclick=th;$('#sh').onclick=th;addEventListener('resize',fit);
