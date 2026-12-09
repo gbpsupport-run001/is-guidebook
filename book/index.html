@@ -17,7 +17,7 @@ main{max-width:1400px;margin:0 auto;padding:14px}
 body.ns .row{grid-template-columns:1fr;max-width:820px;margin:auto}body.ns .sl{display:none}
 .sl{position:sticky;top:calc(var(--h,120px) + 12px);align-self:start}.sl img{width:100%;display:none;border-radius:8px;border:1px solid var(--bd);background:#fff}.sl img.on{display:block}
 .tabs{display:flex;gap:6px;margin-bottom:6px}.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.tx{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px 18px 14px}.tx.ch{border-left:4px solid var(--ac)}
+.tx{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:6px 18px 14px}.txthumb{position:absolute;top:10px;right:12px;width:200px;max-width:30%;opacity:.25;pointer-events:none;border-radius:6px;border:1px solid var(--bd)}.tx.ch{border-left:4px solid var(--ac)}
 h2{font-size:1.05em;margin:.8em 0 .2em;color:var(--ac)}h2 small{color:var(--mu);font-weight:400;margin-left:8px}
 .bg{font-size:11px;background:var(--ac);color:#fff;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:middle}
 p{margin:.7em 0}b{background:linear-gradient(transparent 62%,rgba(255,200,0,.4) 0)}
@@ -69,12 +69,12 @@ function resolve(id){const v=V.find(x=>x.id==id),s=v.parent?resolve(v.parent):JS
   if(o.find!=null){const t=x.p.join('\n');if(!t.includes(o.find)){console.warn('miss',o);return}x.p=t.replace(o.find,()=>o.rep).split('\n')}
   if(o.pages)x.pages=o.pages;if(o.title)x.title=o.title;if(o.extra!=null)x.extra=o.extra});return s}
 let tab='m',prod='ad',kpOpen=true;
-const sec=(x,ch)=>`<div class="tx${ch.has(x.id)?' ch':''}"><h2>${x.kind=='out'?x.title:`【${x.title}】P${x.pages[0]}`}${x.extra?`<small>${x.extra}</small>`:''}${ch.has(x.id)?'<span class="bg">変更あり</span>':''}</h2>${x.p.map(h=>/^<span class="n">[^]*<\/span>$/.test(h)&&!h.includes('</span><')?`<p class="no">${h}</p>`:`<p>${h}</p>`).join('')}</div>`;
+const sec=(x,ch,img)=>`<div class="tx${ch.has(x.id)?' ch':''}">${img?`<img class="txthumb" src="${img}" alt="">`:''}<h2>${x.kind=='out'?x.title:`【${x.title}】P${x.pages[0]}`}${x.extra?`<small>${x.extra}</small>`:''}${ch.has(x.id)?'<span class="bg">変更あり</span>':''}</h2>${x.p.map(h=>/^<span class="n">[^]*<\/span>$/.test(h)&&!h.includes('</span><')?`<p class="no">${h}</p>`:`<p>${h}</p>`).join('')}</div>`;
 function render(id){const v=V.find(x=>x.id==id),R=resolve(id),all=R.filter(x=>(x.prod||'ad')==prod),cm=R.filter(x=>x.prod=='all'),ch=new Set((v.ops||[]).map(o=>o.s||(!o.add.prod&&o.add.id)).filter(Boolean)),s=all.filter(x=>x.kind!='out'),o=all.filter(x=>x.kind=='out'),M=tab=='m',IM={ad:D.imgs,biz:D.imgs2,yt:D.imgs3,meo:D.imgs4}[prod];
  $('#vn').textContent=`${v.id}｜${v.date}｜${v.note}`+(ch.size?`（変更 ${ch.size} 箇所）`:'');
  $('#t1').classList.toggle('on',M);$('#t2').classList.toggle('on',!M);
  $('#toc').innerHTML=(M?s:[...cm,...o]).map(x=>`<a href="#" data-g="${x.id}">${M?'P'+x.pages[0]+' ':''}${x.title}</a>`).join('');
- $('#m').innerHTML=M&&!s.length?'<p style="text-align:center;color:var(--mu)">このバージョンには、この商材のスライド×トークがありません（新しいバージョンに切り替えてください）</p>':M?s.map(x=>`<section class="row" id="${x.id}"><div class="sl">${x.pages.length>1?`<div class="tabs">${x.pages.map((p,i)=>`<button data-t="${i}" class="${i?'':'on'}">P${p}</button>`).join('')}</div>`:''}${x.pages.map((p,i)=>`<img class="${i?'':'on'}" src="${IM[p-1]}" alt="P${p}">`).join('')}</div>${sec(x,ch)}</section>`).join(''):outHtml(cm,o,ch);kpUpd(cm,o);fit();scrollTo(0,0);fvUpd(id)}
+ $('#m').innerHTML=M&&!s.length?'<p style="text-align:center;color:var(--mu)">このバージョンには、この商材のスライド×トークがありません（新しいバージョンに切り替えてください）</p>':M?s.map(x=>`<section class="row" id="${x.id}"><div class="sl">${x.pages.length>1?`<div class="tabs">${x.pages.map((p,i)=>`<button data-t="${i}" class="${i?'':'on'}">P${p}</button>`).join('')}</div>`:''}${x.pages.map((p,i)=>`<img class="${i?'':'on'}" src="${IM[p-1]}" alt="P${p}">`).join('')}</div>${sec(x,ch,IM[x.pages[0]-1])}</section>`).join(''):outHtml(cm,o,ch);kpUpd(cm,o);fit();scrollTo(0,0);fvUpd(id)}
 function fit(){document.documentElement.style.setProperty('--h',$('#hd').offsetHeight+'px')}
 $('#ver').innerHTML=[...V].reverse().map(v=>`<option value="${v.id}">${v.id}｜${v.date}｜${v.note.slice(0,20)}</option>`).join('');
 const pick=()=>{const h=location.hash.slice(1);return V.some(v=>v.id==h)?h:V[V.length-1].id};
@@ -84,7 +84,7 @@ $('#cn').onchange=e=>document.body.classList.toggle('nn',!e.target.checked);
 $('#cs').onchange=e=>document.body.classList.toggle('ns',!e.target.checked);
 let fs=13;const sf=d=>{fs=Math.min(24,Math.max(12,fs+d));document.documentElement.style.setProperty('--fs',fs+'px')};$('#fm').onclick=()=>sf(-1);$('#fp').onclick=()=>sf(1);
 document.addEventListener('click',e=>{const a=e.target.closest('[data-g]');if(a){e.preventDefault();const t=document.getElementById(a.dataset.g);if(t&&t.tagName=='DETAILS')t.open=true;if(t)t.scrollIntoView({behavior:'smooth'})}
- const b=e.target.closest('[data-t]');if(b){const sl=b.closest('.sl');sl.querySelectorAll('img').forEach((im,i)=>im.classList.toggle('on',i==b.dataset.t));sl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))}});
+ const b=e.target.closest('[data-t]');if(b){const sl=b.closest('.sl');sl.querySelectorAll('img').forEach((im,i)=>im.classList.toggle('on',i==b.dataset.t));sl.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));const rw=b.closest('.row');const th=rw&&rw.querySelector('.txthumb');const ac=sl.querySelector('img.on');if(th&&ac)th.src=ac.src}});
 addEventListener('scroll',()=>{const y=scrollY,b=document.body.classList;if(y>80)b.add('sc');else if(y<20)b.remove('sc')},{passive:true});$('#t1').onclick=()=>{tab='m';render(cur)};$('#t2').onclick=()=>{tab='o';render(cur)};$('#pr').onchange=e=>{prod=e.target.value;tab='m';render(cur)};const th=()=>{document.body.classList.toggle('hh');fit()};$('#hh').onclick=th;$('#sh').onclick=th;addEventListener('resize',fit);
 
 function setV(id){cur=id;$('#ver').value=id;history.replaceState(null,'','#'+id);render(id)}
